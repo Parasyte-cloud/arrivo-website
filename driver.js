@@ -7,6 +7,32 @@
 
   var state = { token: null, driver: null, activeRide: null, pollTimer: null };
 
+  // Live location (driver-gps.js). During a trip the rider's map follows this phone; while online
+  // with no trip dispatch uses it to find the nearest driver. Off when offline or signed out.
+  var gps = window.ArrivoGps ? window.ArrivoGps.create({
+    apiBase: API_BASE_URL,
+    getToken: function () { return state.token; },
+    onStatus: paintGps,
+    onAuthLost: function () { sessionEnded(); }
+  }) : null;
+  function paintGps(status, message) {
+    var box = document.getElementById("gpsStatus");
+    if (!box) return;
+    box.hidden = !message;
+    box.setAttribute("data-state", status);
+    var text = document.getElementById("gpsStatusText");
+    if (text) text.textContent = message;
+    var keep = document.getElementById("gpsKeepOpen");
+    if (keep) keep.hidden = !(gps && gps.getMode() === "trip" && (status === "sharing" || status === "starting" || status === "weak"));
+  }
+  function syncGps() {
+    if (!gps) return;
+    var toggle = document.getElementById("onlineToggle");
+    var online = !!(toggle && toggle.classList.contains("on"));
+    gps.setMode(!state.token ? "off" : state.activeRide ? "trip" : online ? "idle" : "off");
+    var now = gps.getStatus(); paintGps(now.status, now.message); // the trip notice depends on the mode, not only the status
+  }
+
   // Ride data here (pickup address, rider name, flight number) was typed
   // by the rider, not the driver viewing this screen -- it must be escaped
   // before going into innerHTML, or a malicious rider could run script in
@@ -418,6 +444,7 @@
     if (pendingPollTimer) { clearInterval(pendingPollTimer); pendingPollTimer = null; }
     localStorage.removeItem(TOKEN_KEY);
     state.token = null;
+    if (gps) gps.setMode("off");
     showSection("loginSection");
   });
 
@@ -456,6 +483,7 @@
     toggle.classList.toggle("on", isOnline);
     document.getElementById("onlineLabel").textContent = isOnline ? "You're online" : "You're offline";
     if (isOnline) startPolling(); else stopPolling();
+    syncGps();
   }
 
   function startPolling() {
@@ -473,6 +501,7 @@
   // so and go to login, instead of showing an empty screen and missing rides.
   function sessionEnded() {
     stopPolling();
+    if (gps) gps.setMode("off");
     try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* ignore */ }
     state.token = null;
     var errEl = document.getElementById("loginError");
@@ -537,6 +566,7 @@
 
   function renderActiveRide() {
     var box = document.getElementById("activeRideBox");
+    syncGps();
     if (!state.activeRide) { box.innerHTML = ""; return; }
     var r = state.activeRide;
     var isAccepted = r.ride_status === "accepted";
@@ -700,6 +730,7 @@
       apiGuarded("/api/drivers/status", { method: "PATCH", body: JSON.stringify({ isOnline: false }) });
     }
     stopPolling();
+    if (gps) gps.setMode("off");
     if (pendingPollTimer) { clearInterval(pendingPollTimer); pendingPollTimer = null; }
     document.getElementById("activeRideBox").innerHTML = "";
     try {

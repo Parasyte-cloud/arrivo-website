@@ -20,7 +20,7 @@
 // and JSON only); this file does it for every page and script, so the two
 // should not both exist. The dated name below is newer than v2, and the
 // activate handler deletes every cache that is not it, including v2.
-const VERSION = "2026-11-01-wordmark-10";
+const VERSION = "2026-12-07-driver-pwa-11";
 const CACHE_NAME = "arrivo-shell-" + VERSION;
 
 // Precached on install so a first-time offline visit has something to show.
@@ -63,7 +63,7 @@ const BYPASS_PATHS = ["/payment/", "/api/", "/maps-config.js"];
 // Token-bearing or account pages: never cached, so a reset/verify token in the
 // URL or a signed-in account shell is not retained by the Cache API (which
 // ignores Cache-Control: no-store). Matches with or without ".html".
-const SENSITIVE_PAGES = /^\/(reset-password|verify-email|account|login|driver|track|scan)(\.html)?$/i;
+const SENSITIVE_PAGES = /^\/(reset-password|verify-email|account|login|track|scan)(\.html)?$/i;
 const SENSITIVE_PARAMS = ["token", "code", "reset", "key", "access_token", "ref", "reference", "trxref"];
 
 const IMAGE_OR_FONT = /\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf)$/i;

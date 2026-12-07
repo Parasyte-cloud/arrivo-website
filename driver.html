@@ -29,6 +29,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/pwa/driver/apple-touch-icon.png">
 <link rel="manifest" href="manifest-driver.json?v=1">
+<link rel="stylesheet" href="live-track.css?v=1">
 <meta name="theme-color" content="#12123B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -330,6 +331,16 @@
       <div class="toggle-switch" id="onlineToggle"><div class="knob"></div></div>
     </div>
     <p class="error-text" id="onlineError" hidden></p>
+    <div id="installCard" class="install-card" hidden>
+      <p id="installText">Add ArrivoDriver to your home screen to open it like an app.</p>
+      <button type="button" class="btn btn-primary" id="installBtn" hidden>Install</button>
+      <button type="button" class="btn btn-ghost" id="installLater">Not now</button>
+    </div>
+    <div id="gpsStatus" class="gps-status" role="status" aria-live="polite" hidden>
+      <span class="gps-dot" aria-hidden="true"></span>
+      <div><span id="gpsStatusText"></span>
+        <strong id="gpsKeepOpen" hidden>Keep this screen on during the trip.</strong></div>
+    </div>
 
     <div id="activeRideBox"></div>
     <div id="availableRidesBox"></div>
@@ -513,7 +524,9 @@
 </footer>
 
 <script src="phone-input.js?v=34"></script>
-<script src="driver.js?v=35"></script>
+<script src="driver-gps.js?v=1"></script>
+<script src="driver-install.js?v=1"></script>
+<script src="driver.js?v=36"></script>
 <script src="pwa-register.js?v=32"></script>
 <script src="glass-effects.js?v=33"></script>
   <script src="/launch-countdown.js?v=20260912-02" defer></script>

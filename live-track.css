@@ -1,0 +1,36 @@
+/* Live location (driver app) and live trip map (rider tracking page). */
+
+/* Driver: is my phone sharing its location? */
+.gps-status { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 14px; padding: 11px 14px; border-radius: 12px; font-size: 13px; line-height: 1.4; background: rgba(14,124,123,.1); border: 1px solid rgba(14,124,123,.35); color: var(--text, #12123B); }
+.gps-status[hidden] { display: none; }
+.gps-status strong { display: block; margin-top: 2px; font-weight: 700; }
+.gps-status strong[hidden] { display: none; }
+.gps-dot { flex: 0 0 10px; width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: #0E7C7B; box-shadow: 0 0 0 0 rgba(14,124,123,.5); }
+.gps-status[data-state="sharing"] .gps-dot { animation: gps-pulse 2s infinite; }
+.gps-status[data-state="starting"] .gps-dot, .gps-status[data-state="weak"] .gps-dot { background: #F4A300; }
+.gps-status[data-state="starting"], .gps-status[data-state="weak"] { background: rgba(244,163,0,.12); border-color: rgba(244,163,0,.5); }
+.gps-status[data-state="offline"] .gps-dot, .gps-status[data-state="denied"] .gps-dot, .gps-status[data-state="unsupported"] .gps-dot, .gps-status[data-state="ended"] .gps-dot, .gps-status[data-state="rejected"] .gps-dot { background: #C62828; }
+.gps-status[data-state="offline"], .gps-status[data-state="denied"], .gps-status[data-state="unsupported"], .gps-status[data-state="ended"], .gps-status[data-state="rejected"] { background: rgba(198,40,40,.08); border-color: rgba(198,40,40,.4); }
+@keyframes gps-pulse { 70% { box-shadow: 0 0 0 9px rgba(14,124,123,0); } 100% { box-shadow: 0 0 0 0 rgba(14,124,123,0); } }
+@media (prefers-reduced-motion: reduce) { .gps-status[data-state="sharing"] .gps-dot { animation: none; } }
+html[data-theme="dark"] .gps-status { color: #F2F2F7; }
+
+/* Driver: add to home screen */
+.install-card { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--card-border, #E6E3DA); background: var(--card-bg, #fff); font-size: 13px; }
+.install-card[hidden] { display: none; }
+.install-card p { margin: 0; flex: 1; line-height: 1.4; }
+.install-card .btn { min-height: 44px; }
+
+/* Rider: live trip map */
+.live-map-frame { position: relative; }
+.live-map { height: min(52vh, 420px); min-height: 260px; border-radius: 14px; }
+.live-map-recenter { position: absolute; right: 10px; bottom: 18px; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid rgba(0,0,0,.12); background: #fff; color: #12123B; font-weight: 700; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.18); cursor: pointer; }
+.live-map-recenter[hidden] { display: none; }
+.live-map-state { margin: 8px 0 12px; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.4; background: rgba(14,124,123,.1); color: var(--text, #12123B); }
+.live-map-state:empty { display: none; }
+.live-map-state[data-tone="wait"], .live-map-state[data-tone="done"] { background: rgba(18,18,59,.06); }
+.live-map-state[data-tone="stale"] { background: rgba(244,163,0,.14); }
+.live-map-state[data-tone="lost"] { background: rgba(198,40,40,.1); }
+html[data-theme="dark"] .live-map-state { color: #F2F2F7; background: rgba(111,216,200,.12); }
+html[data-theme="dark"] .live-map-state[data-tone="wait"], html[data-theme="dark"] .live-map-state[data-tone="done"] { background: rgba(255,255,255,.07); }
+html[data-theme="dark"] .install-card { background: #1B1B45; border-color: rgba(255,255,255,.12); color: #F2F2F7; }
