@@ -1553,6 +1553,7 @@ html.nav-locked { overflow: hidden; }
   margin-bottom: 16px;
 }
 .listening-btn[hidden] { display: none; }
+.panic-countdown-row[hidden], .panic-status-text[hidden], .panic-active-banner[hidden] { display: none; }
 .listening-btn.is-active { border-color: var(--primary); background: var(--primary-tint); color: var(--primary); }
 
 .tracking-notice {
