@@ -1440,14 +1440,12 @@
     }
     if (errEl) errEl.hidden = true;
 
-    if (!googleMapInstance) {
-      googleMapInstance = new google.maps.Map(mapEl, {
-        center: LAGOS_CENTER,
-        zoom: 11,
-        disableDefaultUI: true,
-        zoomControl: true,
-      });
-    } else {
+    // Google bills a map load each time a map is created (US$7 per 1,000 after the
+    // first 10,000 a month), so the map is created by updateMapMarker only once
+    // there is a pin to show. Until then the striped .route-map:empty
+    // placeholder holds the space. Address search (Places) is billed separately
+    // and is unaffected. PArAsYtE
+    if (googleMapInstance) {
       // The map container is hidden (display:none) on every step except 4 --
       // Google Maps needs an explicit nudge to redraw correctly once it
       // becomes visible again, otherwise it can render blank or mis-sized.
@@ -1456,8 +1454,20 @@
     }
   }
 
+  function createRouteMap() {
+    var mapEl = document.getElementById("routeMap");
+    if (googleMapInstance || !mapEl || !window.google || !window.google.maps) return googleMapInstance;
+    googleMapInstance = new google.maps.Map(mapEl, {
+      center: LAGOS_CENTER,
+      zoom: 11,
+      disableDefaultUI: true,
+      zoomControl: true,
+    });
+    return googleMapInstance;
+  }
+
   function updateMapMarker(location, label) {
-    if (!googleMapInstance) return;
+    if (!createRouteMap()) return;
     googleMapInstance.panTo(location);
     googleMapInstance.setZoom(15);
     if (!googleMapMarker) {
